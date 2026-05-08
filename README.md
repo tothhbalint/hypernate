@@ -165,6 +165,31 @@ No more cluttering `if-else` or `try-catch` blocks for every ledger access opera
 Asset toDelete = reg.mustRead(Asset.class, assetID);
 ctx.getRegistry().mustDelete(toDelete);
 ```
+### Queries
+Registry also helps with performing queries.
+Two types of queries can be performed:
+- CouchDB based rich queries
+```java 
+String queryJson = registry.find(Asset.class)
+                           .where("color").equal("blue")
+                           .and("size").greaterThan(10)
+                           .and("owner").in("Alice", "Bob")
+                           .sortBy("appraisedValue", SortOrder.ASC)
+                           .limit(50)
+                           .execute();
+```
+- Index based range queries
+```java 
+String queryJson = registry.query(Asset.class)
+                           .where("color").equal("blue")
+                           .and("size").greaterThan(10)
+                           .and("owner").in("Alice", "Bob")
+                           .sortBy("appraisedValue", SortOrder.ASC)
+                           .limit(50)
+                           .execute();
+```
+
+More information on design decisions: [Query Concepts](docs/concepts/query.md)
 
 
 ### Middleware
